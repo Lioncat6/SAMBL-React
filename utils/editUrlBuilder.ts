@@ -54,7 +54,7 @@ function buildCoverArtSeedUrl(data: AlbumStack, origin: string, targetBaseUrl: s
     const albumUrlParameter = `${formIdentifier}.image.0.url`;
     const imageUrlParameter = `${formIdentifier}.image.0.url`;
     const originUrlParameter = `${formIdentifier}.origin`;
-    const supportedProviders: ProviderNamespace[] = ['applemusic', 'bandcamp', 'deezer', 'discogs', 'musicbrainz', 'qobuz', 'soundcloud', 'spotify', 'tidal'];
+    const supportedProviders: ProviderNamespace[] = ['applemusic', 'bandcamp', 'deezer', 'discogs', 'musicbrainz', 'qobuz', 'soundcloud', 'spotify', 'tidal', 'youtube'];
     const fallbackImageUrl = aggregatedAlbum.imageUrl ?? aggregatedAlbum.imageUrlSmall;
     if (!aggregatedAlbum.mbid) return null;
     const baseUrl = new URL(`https://${targetBaseUrl}/release/${aggregatedAlbum.mbid}/add-cover-art`)
