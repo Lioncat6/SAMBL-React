@@ -35,6 +35,9 @@ function ReleaseActionsMenu({ close, data, origin }: { close?: () => void, data:
     const [tracksExpanded, setTracksExpanded] = useState(false);
     const bulkTrackUrlSeedUrl = editUrlBuilder.buildBulkRecordingUrlSeedUrl(data, settings.targetBaseUrl);
     const notGreen = status != "green";
+    const albumAliasSeedURL = (sourceAlbum && targetAlbum && targetAlbum.mbid && (sourceAlbum.name != targetAlbum.name)) ?
+        editUrlBuilder.buildAliasSeedUrl(sourceAlbum, 'release', targetAlbum.mbid, settings.targetBaseUrl) :
+        null;
     return (
         <>
             <div className={styles.trackBg} style={{ "--background-image": `url(${aggregatedAlbum.imageUrl})` } as React.CSSProperties} ></div>
@@ -70,6 +73,14 @@ function ReleaseActionsMenu({ close, data, origin }: { close?: () => void, data:
                 >
                     {clientProviders.getDisplayIcon(aggregatedAlbum.provider)} Import cover art from {clientProviders.getDisplayName(aggregatedAlbum.provider)}
                 </PopupActionButton>
+                {albumAliasSeedURL &&
+                    <PopupActionButton
+                        type="link"
+                        href={albumAliasSeedURL}
+                    >
+                        <MdDriveFileRenameOutline /> Seed Album Alias
+                    </PopupActionButton>
+                }
                 <div className={styles.actionRow}>
                     <PopupActionButton
                         type="button"

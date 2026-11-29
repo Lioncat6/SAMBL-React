@@ -153,7 +153,7 @@ function buildAliasSeedUrl(source: GenericObject, targetType: EntityType, target
     // Artists have 'Legal name' in the second slot instead of 'Search hint', pushing it to id 3
     const typeId = targetType == "artist" ? 3 : 2;
     baseUrl.searchParams.append(`${formIdentifier}.type_id`, String(typeId));
-    const editNode = editNoteBuilder.buildEditNote(`${text.capitalizeFirst(targetType).replaceAll('-', ' ')} Alias`, source.provider, source.url?.url ?? 'Unknown')
+    const editNode = editNoteBuilder.buildEditNote(`${text.capitalizeFirst(targetType).replaceAll('-', ' ')} Alias`, source.provider, source.url?.url ?? 'Unknown', undefined, undefined, false)
     baseUrl.searchParams.append(`${formIdentifier}.edit_note`, editNode);
     return baseUrl.toString().replace(/%250A/g, '%0A');
 }
