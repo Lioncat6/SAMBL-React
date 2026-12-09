@@ -46,11 +46,10 @@ function getUrlInfo(url: string): UrlInfo | null {
     for (const [provider, urlParser] of Object.entries(parserList) as [ProviderNamespace, UrlParser][]) {
         const match = urlParser.parseUrl(url);
         if (match) {
-            urlInfo = {
-                provider,
-                id: match.id,
-                type: match.type
-            };
+            return {
+                ...match,
+                provider
+            }
         }
     }
     return urlInfo;

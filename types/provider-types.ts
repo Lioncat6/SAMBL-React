@@ -112,7 +112,6 @@ export class UrlData {
 
 export class UrlInfo extends UrlData {
     provider: ProviderNamespace;
-
 }
 
 
