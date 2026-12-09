@@ -102,7 +102,7 @@ function buildRecordingUrlSeedUrl(recording: TrackObject, album: AlbumStack, tar
 class mbSeedUrlsToReleaseRecordingsSchema {
     version: 2 //       \/ Recording ID
     recordings: Map<string, [{
-        url: string // Something about not having duplicate domanins
+        url: string // Something about not having duplicate domains
         types: string[]
         ended?: boolean
     }]>

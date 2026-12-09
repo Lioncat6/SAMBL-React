@@ -4,20 +4,25 @@
         "atisket",
         "bandcamp",
         "deezer",
+        "Discogs",
         "isrc",
         "isrcs",
         "Lioncat6",
         "mbid",
         "mbids",
         "musicbrainz",
+        "newartist",
         "noopener",
         "noreferrer",
+        "qobuz",
         "rels",
         "sambl",
+        "SAMBLAPI",
         "soundcloud",
         "trackinfo",
         "upcs",
-        "userscript"
+        "userscript",
+        "volumo"
     ],
     "typescript.tsdk": "node_modules\\typescript\\lib"
 }

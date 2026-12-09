@@ -54,7 +54,7 @@ function SearchBox() {
 				if (error.code == 404) {
 					toasts.error("No artist was found for this URL");
 				} else {
-					toasts.error("An error occured while looking up this URL!", error);
+					toasts.error("An error occurred while looking up this URL!", error);
 				}
 				setLoadingState(false);
 			} else if (response.data) {
@@ -65,12 +65,12 @@ function SearchBox() {
 					router.push(`/newartist?provider_id=${provider_id}&provider=${provider}`);
 				}
 			} else {
-				toasts.error("An unknown error occured while looking up this URL!");
+				toasts.error("An unknown error occurred while looking up this URL!");
 				setLoadingState(false);
 			}
 			
 		} catch (error) {
-			toasts.error("An error occured while looking up this URL!", error);
+			toasts.error("An error occurred while looking up this URL!", error);
 			setLoadingState(false);
 		}
 	}
