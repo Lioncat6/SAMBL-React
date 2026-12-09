@@ -180,7 +180,7 @@ function LookupBox() {
 		setLoadingState(true);
 		if (query !== "") {
 			let URLInfo = parsers.getUrlInfo(query);
-			if (URLInfo && URLInfo.type === "album") {
+			if (URLInfo && URLInfo.type === "album" || URLInfo?.additionalTypes?.includes("album")) {
 				let parser = parsers.getParser(URLInfo.provider);
 				let albumUrl = parser.createUrl('album', String(URLInfo.id));
 				router.push(`/seed?url=${encodeURIComponent(albumUrl.url)}`);
