@@ -1,5 +1,6 @@
+import { UrlWithParsedQuery } from "node:url";
 import { UrlParser } from "../../types/component-types";
-import { FullProviderNamespace, ProviderNamespace, UrlInfo } from "../../types/provider-types";
+import { FullProviderNamespace, ProviderNamespace, UrlInfo, UrlType } from "../../types/provider-types";
 import applemusic from "./applemusic";
 import bandcamp from "./bandcamp";
 import deezer from "./deezer"
@@ -55,9 +56,20 @@ function getUrlInfo(url: string): UrlInfo | null {
     return urlInfo;
 } 
 
+/**
+ * Validates regex parsed types from URLs
+ * @param {string} urlType Regex Parsed type to validate
+ * @returns {URLType} Valid URLType or null
+ */
+function validateType(urlType: string): UrlType | null {
+    const validTypes: UrlType[] = ['album', 'artist', 'label', 'track'];
+    return validTypes.includes(urlType as UrlType) ? urlType as UrlType : null;
+}
+
 const parsers = {
     getParser,
-    getUrlInfo
+    getUrlInfo,
+    validateType
 }
 
 export default parsers

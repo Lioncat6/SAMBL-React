@@ -1,5 +1,6 @@
 import { UrlParser } from "../../types/component-types";
 import { ExternalUrlData, ProviderNamespace, UrlData, UrlType } from "../../types/provider-types";
+import parsers from "./parsers";
 const namespace: ProviderNamespace = "bandcamp";
 function createUrl(type: UrlType, id: string, mbTypes?: number[]): ExternalUrlData {
     const mbUrlTypes: Record<UrlType, number[]> = {
@@ -29,9 +30,10 @@ function parseUrl(url: string): UrlData | null {
     const musicRegex =
         /^https?:\/\/([^.]+)\.bandcamp\.com\/(track|album)\/([^.]+)/;
     const musicMatch = url.match(musicRegex);
-    if (musicMatch) {
+    if (musicMatch && musicMatch[2]) {
         return {
-            type: musicMatch[2] as UrlType,  //TODO: improve type safety here
+            type: parsers.validateType(musicMatch[2]),
+            additionalTypes: musicMatch[2] == "track" ? ['album'] : undefined,
             id: `${musicMatch[1]}/${musicMatch[2]}/${musicMatch[3]}`,
         };
     }

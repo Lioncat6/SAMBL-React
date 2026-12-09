@@ -1,5 +1,6 @@
 import { UrlParser } from "../../types/component-types";
 import { ExternalUrlData, ProviderNamespace, UrlData, UrlType } from "../../types/provider-types";
+import parsers from "./parsers";
 const namespace: ProviderNamespace = "deezer";
 
 function parseUrl(url: string): UrlData | null {
@@ -7,7 +8,7 @@ function parseUrl(url: string): UrlData | null {
     const match = url.match(regex);
     if (match) {
         return {
-            type: match[2] as UrlType, //TODO: improve type safety here
+            type: parsers.validateType(match[2]),
             id: match[3],
         };
     }

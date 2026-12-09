@@ -17,6 +17,7 @@ function parseUrl(url: string): UrlData | null {
     if (videoMatch) {
         return {
             type: "track",
+            additionalTypes: ["album"],
             id: videoMatch[1]
         }
     } 

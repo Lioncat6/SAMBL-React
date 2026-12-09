@@ -106,6 +106,7 @@ export type UrlType = 'album' | 'track' | 'artist' | 'label';
 
 export class UrlData {
     type: UrlType | null;
+    additionalTypes?: UrlType[]
     id: string | null;
 };
 

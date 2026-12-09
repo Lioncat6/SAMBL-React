@@ -1,5 +1,6 @@
 import { UrlParser } from "../../types/component-types";
 import { ExternalUrlData, ProviderNamespace, UrlData, UrlType } from "../../types/provider-types";
+import parsers from "./parsers";
 const namespace: ProviderNamespace = "qobuz";
 
 function parseUrl(url: string): UrlData | null { //https://tickets.metabrainz.org/browse/MBS-13611
@@ -12,7 +13,7 @@ function parseUrl(url: string): UrlData | null { //https://tickets.metabrainz.or
             type = "artist";
         }
         return {
-            type: type as UrlType,
+            type: parsers.validateType(type),
             id: match[2],
         };
     }
